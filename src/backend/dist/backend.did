@@ -1,0 +1,55 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type UserId = text;
+type User = 
+ record {
+   createdAt: Timestamp;
+   userId: UserId;
+ };
+type Timestamp = int;
+type PrintSide = text;
+type PrintColor = text;
+type OrderStatus = text;
+type OrderId = text;
+type Order = 
+ record {
+   createdAt: Timestamp;
+   description: text;
+   fileBlob: ExternalBlob;
+   fileName: text;
+   orderId: OrderId;
+   printColor: PrintColor;
+   printSide: PrintSide;
+   status: OrderStatus;
+   userId: UserId;
+ };
+type ExternalBlob = blob;
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  createOrder: (userId: UserId, fileBlob: ExternalBlob, fileName: text,
+   description: text, printColor: PrintColor, printSide: PrintSide) ->
+   (OrderId);
+  getAllOrders: () -> (vec Order) query;
+  getOrCreateUser: (userId: UserId) -> (User);
+  getOrdersByUser: (userId: UserId) -> (vec Order) query;
+  updateOrderStatus: (orderId: OrderId) -> ();
+}

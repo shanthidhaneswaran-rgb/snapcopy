@@ -1,0 +1,21 @@
+{
+  "overview": "SnapCopy is a print-ordering platform where customers upload documents and specify print settings, and a single shop manages all orders through a shared dashboard with status tracking.",
+  "features": [
+    "Internet Identity login for customers",
+    "File upload (PDF/image) with print instructions",
+    "Print options: color/BW and single/double-sided",
+    "Customer order history with status badges",
+    "Shop dashboard showing all orders from all customers",
+    "Sequential status updates: pending → accepted → printing → completed",
+    "Downloadable file links for shop staff"
+  ],
+  "category": "productivity",
+  "tags": [
+    "print",
+    "orders",
+    "file-upload",
+    "shop",
+    "dashboard"
+  ],
+  "last_updated": "2026-04-13T16:24:17.986Z"
+}

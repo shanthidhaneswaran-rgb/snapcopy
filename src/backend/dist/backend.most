@@ -1,0 +1,47 @@
+// Version: 1.0.0
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type ExternalBlob__246066408 = Blob;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OrderId__197865225 = Text;
+type OrderId__521176343 = OrderId__197865225;
+type OrderStatus__272730104 = Text;
+type Order__141779993 =
+  {
+    createdAt : Timestamp__813860109;
+    description : Text;
+    fileBlob : ExternalBlob__246066408;
+    fileName : Text;
+    orderId : OrderId__521176343;
+    printColor : PrintColor__671361140;
+    printSide : PrintSide__439856827;
+    status : OrderStatus__272730104;
+    userId : UserId__41638867
+  };
+type PrintColor__671361140 = Text;
+type PrintSide__439856827 = Text;
+type Timestamp__301639476 = Int;
+type Timestamp__813860109 = Timestamp__301639476;
+type UserId__158757552 = Text;
+type UserId__41638867 = UserId__158757552;
+type User__167281622 =
+  {createdAt : Timestamp__813860109; userId : UserId__41638867};
+actor {
+  stable var nextOrderId : {var value : Nat};
+  stable orders :
+    {
+      var root : Node__46230540<OrderId__521176343, Order__141779993>;
+      var size : Nat__490723111
+    };
+  stable users :
+    {
+      var root : Node__46230540<UserId__41638867, User__167281622>;
+      var size : Nat__490723111
+    }
+};
